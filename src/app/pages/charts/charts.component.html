@@ -1,0 +1,14 @@
+<div class="charts-container">
+  <div class="header">
+    <h1>CHARTS</h1>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card" *ngFor="let chart of chartConfigs">
+      <highcharts-chart
+        [options]="chart.options"
+        class="chart">
+      </highcharts-chart>
+    </div>
+  </div>
+</div>

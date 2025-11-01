@@ -1,0 +1,105 @@
+<div class="generate-container">
+  <div class="header">
+    <h1 class="title">GENERATE CHART</h1>
+  </div>
+
+  <div class="content-layout">
+    <div class="form-section">
+      <form [formGroup]="chartForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="chartType">Type <span class="danger">*</span></label>
+          <select id="chartType" formControlName="chartType" class="form-control">
+            <option *ngFor="let type of chartTypes" [value]="type.value">
+              {{ type.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Chart Title <span class="danger">*</span></label>
+          <input
+            type="text"
+            id="title"
+            formControlName="title"
+            class="form-control"
+            placeholder="Enter chart title"
+            [class.error]="title?.invalid && title?.touched">
+          <span class="error-message" *ngIf="title?.invalid && title?.touched">
+            Title is required
+          </span>
+        </div>
+
+        <div class="form-group" *ngIf="chartType?.value === 'line'">
+          <label for="xAxisLabel">X Axis Label</label>
+          <input
+            type="text"
+            id="xAxisLabel"
+            formControlName="xAxisLabel"
+            class="form-control"
+            placeholder="Optional">
+        </div>
+
+        <div class="form-group" *ngIf="chartType?.value === 'line'">
+          <label for="yAxisLabel">Y Axis Label</label>
+          <input
+            type="text"
+            id="yAxisLabel"
+            formControlName="yAxisLabel"
+            class="form-control"
+            placeholder="Optional">
+        </div>
+
+        <div class="form-group">
+          <label for="seriesName">Series Name</label>
+          <input
+            type="text"
+            id="seriesName"
+            formControlName="seriesName"
+            class="form-control"
+            placeholder="Enter series name"
+            [class.error]="seriesName?.invalid && seriesName?.touched">
+          <span class="error-message" *ngIf="seriesName?.invalid && seriesName?.touched">
+            Series name is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="seriesData">Data Series <span class="danger">*</span></label>
+          <textarea
+            id="seriesData"
+            formControlName="seriesData"
+            class="form-control"
+            rows="4"
+            [placeholder]="chartType?.value === 'pie' ? 'Format: Category1:20, Category2:30, Category3:50' : 'Format: 10, 20, 30, 40, 50'"
+            [class.error]="seriesData?.invalid && seriesData?.touched">
+          </textarea>
+          <span class="error-message" *ngIf="seriesData?.invalid && seriesData?.touched">
+            Data series is required
+          </span>
+          <span class="help-text">
+            <ng-container *ngIf="chartType?.value === 'pie'">
+              For pie charts, use format: Name1:value1, Name2:value2
+            </ng-container>
+            <ng-container *ngIf="chartType?.value === 'line'">
+              For line charts, use comma-separated numbers
+            </ng-container>
+          </span>
+        </div>
+
+        <button type="submit" class="submit-btn">Generate</button>
+      </form>
+    </div>
+
+    <div class="preview-section">
+      <div class="chart-preview" *ngIf="showChart && chartOptions">
+        <highcharts-chart
+          [options]="chartOptions"
+          class="chart">
+        </highcharts-chart>
+      </div>
+      <div class="placeholder" *ngIf="!showChart">
+        <p>Your chart will appear here after generation</p>
+      </div>
+    </div>
+  </div>
+</div>
